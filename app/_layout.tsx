@@ -79,6 +79,7 @@ function RootLayoutNav() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="replay" options={{ title: 'Replay', presentation: 'card' }} />
+        <Stack.Screen name="share-card" options={{ title: 'Share Card', presentation: 'modal' }} />
         <Stack.Screen name="permissions" options={{ title: 'Permissions', presentation: 'card' }} />
         <Stack.Screen name="about" options={{ title: 'About', presentation: 'card' }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />

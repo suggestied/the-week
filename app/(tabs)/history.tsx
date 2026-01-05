@@ -44,13 +44,21 @@ export default function HistoryScreen() {
   if (summaries.length === 0) {
     return (
       <View style={styles.emptyContainer}>
-        <Text style={styles.emptyText}>No week history yet</Text>
+        <Text style={styles.emptyTitle}>Your Week History</Text>
+        <Text style={styles.emptyText}>
+          Past weeks will show up here automatically. Check back next week to see your summary.
+        </Text>
       </View>
     );
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView 
+      style={styles.container} 
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+      bounces={true}
+    >
       {summaries.map((summary) => (
         <WeekSummaryCard
           key={summary.weekStart}
@@ -68,8 +76,8 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background,
   },
   content: {
-    paddingTop: theme.spacing.md,
-    paddingBottom: theme.spacing.xl,
+    padding: theme.spacing.lg,
+    paddingBottom: theme.spacing.xxl + theme.spacing.lg,
   },
   loadingContainer: {
     flex: 1,
@@ -82,9 +90,23 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: theme.spacing.xl,
+  },
+  emptyTitle: {
+    ...theme.typography.subtitle,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.md,
+    textAlign: 'center',
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.3,
   },
   emptyText: {
     ...theme.typography.body,
     color: theme.colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 24,
+    letterSpacing: -0.1,
+    fontSize: 16,
   },
 });

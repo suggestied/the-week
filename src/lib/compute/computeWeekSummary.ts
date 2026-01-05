@@ -58,14 +58,14 @@ export function computeWeekSummary(
 
   const stats: StatCard[] = [
     {
-      label: 'Scheduled Hours',
+      label: 'Scheduled',
       value: Math.round(scheduledHours * 10) / 10,
       unit: 'h',
       delta: Math.abs(scheduledDelta) > 0.1 ? Math.round(scheduledDelta * 10) / 10 : undefined,
       deltaType: getDeltaType(scheduledHours, baseline.scheduledHours),
     },
     {
-      label: 'Free Hours',
+      label: 'Free',
       value: Math.round(freeHours * 10) / 10,
       unit: 'h',
       delta: Math.abs(freeDelta) > 0.1 ? Math.round(freeDelta * 10) / 10 : undefined,
@@ -96,8 +96,8 @@ export function computeWeekSummary(
     comparisonBaseline: baseline,
   };
 
-  const title = computeTitle(tempSummary);
-  const vibe = computeVibe(tempSummary);
+  const title = computeTitle(tempSummary, replay);
+  const vibe = computeVibe(tempSummary, replay);
 
   return {
     weekStart,

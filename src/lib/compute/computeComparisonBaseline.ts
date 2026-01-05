@@ -18,8 +18,8 @@ export function computeComparisonBaseline(weeks: WeekSummary[]): ComparisonBasel
 
   const totals = recentWeeks.reduce(
     (acc, week) => {
-      const scheduledHours = week.stats.find(s => s.label === 'Scheduled Hours')?.value || 0;
-      const freeHours = week.stats.find(s => s.label === 'Free Hours')?.value || 0;
+      const scheduledHours = week.stats.find(s => s.label === 'Scheduled')?.value || 0;
+      const freeHours = week.stats.find(s => s.label === 'Free')?.value || 0;
       const meetingsCount = week.stats.find(s => s.label === 'Meetings')?.value || 0;
       const stepsCount = week.stats.find(s => s.label === 'Steps')?.value || 0;
 

@@ -10,7 +10,8 @@ interface WeekSummaryCardProps {
 }
 
 export function WeekSummaryCard({ summary, onPress }: WeekSummaryCardProps) {
-  const scheduledHours = summary.stats.find(s => s.label === 'Scheduled Hours')?.value || 0;
+  const scheduledHours = summary.stats.find(s => s.label === 'Scheduled')?.value || 0;
+  const meetingsCount = summary.stats.find(s => s.label === 'Meetings')?.value || 0;
 
   return (
     <Pressable
@@ -23,10 +24,12 @@ export function WeekSummaryCard({ summary, onPress }: WeekSummaryCardProps) {
       <View style={styles.content}>
         <View style={styles.header}>
           <Text style={styles.weekRange}>{formatWeekRange(summary.weekStart)}</Text>
-          <Text style={styles.statPreview}>{Math.round(scheduledHours)}h scheduled</Text>
+          {scheduledHours > 0 && (
+            <Text style={styles.statPreview}>{Math.round(scheduledHours)}h</Text>
+          )}
         </View>
-        <Text style={styles.title}>{summary.title}</Text>
-        <Text style={styles.vibe} numberOfLines={1}>
+        <Text style={styles.title} numberOfLines={1}>{summary.title}</Text>
+        <Text style={styles.vibe} numberOfLines={2}>
           {summary.vibe}
         </Text>
       </View>
@@ -39,11 +42,16 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.cardBackground,
     borderRadius: theme.borderRadius.md,
     marginBottom: theme.spacing.md,
-    marginHorizontal: theme.spacing.md,
+    marginHorizontal: theme.spacing.lg,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: theme.colors.borderLight,
+    minHeight: 100,
   },
   cardPressed: {
-    opacity: 0.7,
+    opacity: 0.85,
+    transform: [{ scale: 0.99 }],
+    borderColor: theme.colors.border,
   },
   content: {
     padding: theme.spacing.md,
@@ -57,20 +65,31 @@ const styles = StyleSheet.create({
   weekRange: {
     ...theme.typography.caption,
     color: theme.colors.textSecondary,
+    fontWeight: '500',
+    fontSize: 13,
+    letterSpacing: 0.1,
   },
   statPreview: {
     ...theme.typography.caption,
     color: theme.colors.accent,
+    fontWeight: '600',
+    fontSize: 13,
+    letterSpacing: 0.1,
   },
   title: {
     ...theme.typography.subtitle,
     color: theme.colors.text,
     marginBottom: theme.spacing.xs,
+    fontWeight: '600',
+    fontSize: 19,
+    letterSpacing: -0.3,
+    lineHeight: 26,
   },
   vibe: {
     ...theme.typography.body,
     color: theme.colors.textSecondary,
     fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: -0.1,
   },
 });
-

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { WeekReplay } from '@/src/types/week';
 import { WeekReplayView } from '@/src/components/WeekReplayView';
@@ -40,7 +40,11 @@ export default function ReplayScreen() {
   }
 
   if (!replay) {
-    return <View style={styles.container} />;
+    return (
+      <View style={styles.emptyContainer}>
+        <Text style={styles.emptyText}>Unable to load replay data</Text>
+      </View>
+    );
   }
 
   return (
@@ -60,6 +64,18 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  emptyContainer: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: theme.spacing.xl,
+  },
+  emptyText: {
+    ...theme.typography.body,
+    color: theme.colors.textSecondary,
+    textAlign: 'center',
   },
 });
 

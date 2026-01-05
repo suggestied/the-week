@@ -10,7 +10,12 @@ interface WeekSummaryViewProps {
 
 export function WeekSummaryView({ summary }: WeekSummaryViewProps) {
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView 
+      style={styles.container} 
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+      bounces={true}
+    >
       <View style={styles.header}>
         <Text style={styles.title}>{summary.title}</Text>
         <Text style={styles.vibe}>{summary.vibe}</Text>
@@ -33,29 +38,34 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background,
   },
   content: {
-    padding: theme.spacing.md,
+    padding: theme.spacing.lg,
+    paddingBottom: theme.spacing.xxl + theme.spacing.lg,
   },
   header: {
-    marginBottom: theme.spacing.lg,
-    paddingHorizontal: theme.spacing.xs,
+    marginBottom: theme.spacing.xl,
   },
   title: {
     ...theme.typography.title,
     color: theme.colors.text,
     marginBottom: theme.spacing.sm,
+    letterSpacing: -0.6,
+    lineHeight: 38,
+    fontSize: 32,
   },
   vibe: {
     ...theme.typography.body,
     color: theme.colors.textSecondary,
+    lineHeight: 24,
+    letterSpacing: -0.1,
+    fontSize: 16,
   },
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: -theme.spacing.sm,
+    marginHorizontal: -theme.spacing.xs,
   },
   statCardWrapper: {
     width: '50%',
-    padding: theme.spacing.sm,
+    padding: theme.spacing.xs,
   },
 });
-
