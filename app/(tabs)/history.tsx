@@ -1,32 +1,90 @@
-import { StyleSheet } from 'react-native';
-
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import React, { useEffect, useState } from 'react';
+import { View, StyleSheet, ScrollView, Text, ActivityIndicator } from 'react-native';
+import { useRouter } from 'expo-router';
+import { WeekSummary } from '@/src/types/week';
+import { WeekSummaryCard } from '@/src/components/WeekSummaryCard';
+import { mockWeekSource } from '@/src/data/mockWeekSource';
+import { theme } from '@/src/constants/theme';
 
 export default function HistoryScreen() {
+  const [summaries, setSummaries] = useState<WeekSummary[]>([]);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    async function loadHistory() {
+      try {
+        const history = await mockWeekSource.getHistory();
+        setSummaries(history);
+      } catch (error) {
+        console.error('Error loading history:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadHistory();
+  }, []);
+
+  const handleWeekPress = (weekStart: string) => {
+    router.push({
+      pathname: '/replay',
+      params: { weekStart },
+    });
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={theme.colors.accent} />
+      </View>
+    );
+  }
+
+  if (summaries.length === 0) {
+    return (
+      <View style={styles.emptyContainer}>
+        <Text style={styles.emptyText}>No week history yet</Text>
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>History</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/history.tsx" />
-    </View>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {summaries.map((summary) => (
+        <WeekSummaryCard
+          key={summary.weekStart}
+          summary={summary}
+          onPress={() => handleWeekPress(summary.weekStart)}
+        />
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
+    backgroundColor: theme.colors.background,
+  },
+  content: {
+    paddingTop: theme.spacing.md,
+    paddingBottom: theme.spacing.xl,
+  },
+  loadingContainer: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
     justifyContent: 'center',
+    alignItems: 'center',
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+  emptyContainer: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  emptyText: {
+    ...theme.typography.body,
+    color: theme.colors.textSecondary,
   },
 });
-

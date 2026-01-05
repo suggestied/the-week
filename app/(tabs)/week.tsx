@@ -1,14 +1,46 @@
-import { StyleSheet } from 'react-native';
-
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import React, { useEffect, useState } from 'react';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { WeekSummary } from '@/src/types/week';
+import { WeekSummaryView } from '@/src/components/WeekSummaryView';
+import { mockWeekSource } from '@/src/data/mockWeekSource';
+import { getCurrentWeekStart } from '@/src/lib/dates';
+import { theme } from '@/src/constants/theme';
 
 export default function WeekScreen() {
+  const [summary, setSummary] = useState<WeekSummary | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadWeek() {
+      try {
+        const weekStart = getCurrentWeekStart();
+        const weekSummary = await mockWeekSource.getWeekSummary(weekStart);
+        setSummary(weekSummary);
+      } catch (error) {
+        console.error('Error loading week:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadWeek();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={theme.colors.accent} />
+      </View>
+    );
+  }
+
+  if (!summary) {
+    return <View style={styles.container} />;
+  }
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Week</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/week.tsx" />
+      <WeekSummaryView summary={summary} />
     </View>
   );
 }
@@ -16,17 +48,12 @@ export default function WeekScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
+    backgroundColor: theme.colors.background,
+  },
+  loadingContainer: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
     justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+    alignItems: 'center',
   },
 });
-
