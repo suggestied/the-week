@@ -24,7 +24,7 @@ export function WeekReplayView({ replay }: WeekReplayViewProps) {
         <Text style={styles.weekRange}>{formatWeekRange(replay.weekStart)}</Text>
         {insights.busiestDay && (
           <Text style={styles.insight}>
-            {insights.busiestDay} was your busiest day
+            {insights.busiestDay} had the most events
           </Text>
         )}
       </View>

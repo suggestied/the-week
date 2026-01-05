@@ -55,7 +55,7 @@ export function StatCard({ stat }: StatCardProps) {
           <Text style={[styles.delta, { color: deltaColor }]} numberOfLines={1}>
             {deltaSign}
             {Math.abs(delta)}
-            {unit} vs avg
+            {unit}
           </Text>
         </View>
       )}

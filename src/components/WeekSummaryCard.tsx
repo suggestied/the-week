@@ -42,7 +42,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.cardBackground,
     borderRadius: theme.borderRadius.md,
     marginBottom: theme.spacing.md,
-    marginHorizontal: theme.spacing.lg,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: theme.colors.borderLight,

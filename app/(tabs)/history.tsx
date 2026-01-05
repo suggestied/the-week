@@ -44,9 +44,8 @@ export default function HistoryScreen() {
   if (summaries.length === 0) {
     return (
       <View style={styles.emptyContainer}>
-        <Text style={styles.emptyTitle}>Your Week History</Text>
         <Text style={styles.emptyText}>
-          Past weeks will show up here automatically. Check back next week to see your summary.
+          No history yet.
         </Text>
       </View>
     );
@@ -91,15 +90,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: theme.spacing.xl,
-  },
-  emptyTitle: {
-    ...theme.typography.subtitle,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.md,
-    textAlign: 'center',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.3,
   },
   emptyText: {
     ...theme.typography.body,

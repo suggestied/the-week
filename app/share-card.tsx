@@ -8,7 +8,6 @@ import { mockWeekSource } from '@/src/data/mockWeekSource';
 import { getCurrentWeekStart } from '@/src/lib/dates';
 import { theme } from '@/src/constants/theme';
 import { formatWeekRange } from '@/src/lib/dates';
-import { computeComparisonPercentile } from '@/src/lib/compute/computeComparisonPercentile';
 
 export default function ShareCardScreen() {
   const { weekStart } = useLocalSearchParams<{ weekStart?: string }>();
@@ -39,27 +38,10 @@ export default function ShareCardScreen() {
     const meetingsCount = summary.stats.find(s => s.label === 'Meetings')?.value || 0;
     const stepsCount = summary.stats.find(s => s.label === 'Steps')?.value || 0;
 
-    // Get comparison data
-    const allWeeks = await mockWeekSource.getHistory();
-    const previousWeeks = allWeeks.filter(w => w.weekStart < summary.weekStart);
-    let comparisonText = '';
-    
-    if (previousWeeks.length > 0) {
-      const percentile = computeComparisonPercentile(summary, previousWeeks);
-      if (percentile.overallPercentile >= 80) {
-        comparisonText = `\n🏆 Better than ${percentile.overallPercentile}% of my weeks!\n\n`;
-      } else if (percentile.overallPercentile >= 60) {
-        comparisonText = `\n✨ Top ${100 - percentile.overallPercentile}% of my weeks!\n\n`;
-      }
-    }
-
-    const shareText = `📅 ${summary.title}\n\n` +
+    const shareText = `${summary.title}\n\n` +
       `${formatWeekRange(summary.weekStart)}\n\n` +
-      `📊 ${Math.round(scheduledHours)}h scheduled\n` +
-      `👥 ${meetingsCount} meetings\n` +
-      `🚶 ${stepsCount}k steps\n\n` +
-      `${summary.vibe}${comparisonText}` +
-      `Check out The Week to see your weekly recap!`;
+      `${summary.vibe}\n\n` +
+      `The Week`;
 
     try {
       await Share.share({
@@ -82,7 +64,7 @@ export default function ShareCardScreen() {
   if (!summary) {
     return (
       <View style={styles.emptyContainer}>
-        <Text style={styles.emptyText}>Unable to load week data</Text>
+        <Text style={styles.emptyText}>No data available.</Text>
       </View>
     );
   }

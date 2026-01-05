@@ -49,9 +49,8 @@ export default function WeekScreen() {
   if (!summary) {
     return (
       <View style={styles.emptyContainer}>
-        <Text style={styles.emptyTitle}>No Data Available</Text>
         <Text style={styles.emptyText}>
-          We're setting things up. Your week summary will appear here soon.
+          No data available.
         </Text>
       </View>
     );
@@ -110,16 +109,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.background,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: theme.spacing.xl + theme.spacing.md,
-  },
-  emptyTitle: {
-    ...theme.typography.subtitle,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.md,
-    textAlign: 'center',
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.3,
+    paddingHorizontal: theme.spacing.xl,
   },
   emptyText: {
     ...theme.typography.body,
