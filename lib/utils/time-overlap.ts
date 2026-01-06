@@ -2,6 +2,7 @@ import type { ScheduledBlock } from '@/store/schemas/calendar';
 
 /**
  * Calculate non-overlapping screen time (screen time that doesn't overlap with scheduled blocks)
+ * This calculates "free" screen time - screen time outside of scheduled work/meetings
  */
 export function calculateNonOverlappingScreenTime(
   screenTimeMinutes: number,
@@ -27,18 +28,26 @@ export function calculateNonOverlappingScreenTime(
     return total + (endMinutes - startMinutes);
   }, 0);
 
-  // Simple heuristic: assume screen time overlaps proportionally with scheduled time
-  // If you have 8 hours scheduled and 6 hours screen time, and the day is 16 hours awake,
-  // the overlap probability is roughly: scheduled / awake_time
+  // More realistic heuristic: screen time can happen during scheduled time too
+  // (people check phones during meetings), but we only count "free" screen time
+  // Assume only 30-50% of screen time during scheduled hours is "free" screen time
+  // The rest is incidental phone use during work
   const awakeMinutes = 16 * 60; // 16 hours awake (excluding sleep)
-  const overlapRatio = Math.min(scheduledMinutes / awakeMinutes, 1); // Cap at 1
-
-  // Calculate non-overlapping screen time
-  // Screen time that overlaps with scheduled is not "free" screen time
+  const overlapRatio = Math.min(scheduledMinutes / awakeMinutes, 0.7); // Cap at 70% overlap
+  
+  // Screen time that happens during scheduled hours
   const overlappingScreenTime = screenTimeMinutes * overlapRatio;
+  
+  // Of that overlapping time, only count 40% as "free" screen time (people do check phones during work)
+  const freeOverlappingScreenTime = overlappingScreenTime * 0.4;
+  
+  // Screen time outside scheduled hours is all "free"
   const nonOverlappingScreenTime = screenTimeMinutes - overlappingScreenTime;
+  
+  // Total "free" screen time
+  const totalFreeScreenTime = nonOverlappingScreenTime + freeOverlappingScreenTime;
 
-  return Math.max(0, Math.round(nonOverlappingScreenTime));
+  return Math.max(0, Math.round(totalFreeScreenTime));
 }
 
 /**

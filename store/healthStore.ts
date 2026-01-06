@@ -47,10 +47,10 @@ const generateMockData = (): HealthData[] => {
     const baseActiveMinutes = isWeekend ? 60 : 45; // More active on weekends
     const activeMinutes = Math.floor(Math.random() * 30) + baseActiveMinutes; // 45-90 on weekdays, 60-90 on weekends
 
-    // Screen time: realistic 4-8 hours per day (240-480 minutes)
+    // Screen time: realistic 6-9 hours per day (360-540 minutes) for Gen Z
     // Slightly less on weekends
-    const baseScreenTime = isWeekend ? 300 : 360; // 5-6 hours weekdays, 4-5 hours weekends
-    const screenTimeMinutes = Math.floor(Math.random() * 120) + baseScreenTime; // 300-420 on weekdays, 240-360 on weekends
+    const baseScreenTime = isWeekend ? 420 : 480; // 7-9 hours weekdays, 6-8 hours weekends
+    const screenTimeMinutes = Math.floor(Math.random() * 120) + baseScreenTime; // 480-600 min (8-10h) weekdays, 420-540 min (7-9h) weekends
 
     // Commute time: realistic 30-60 minutes on weekdays, less on weekends
     const commuteMinutes = isWeekend 
