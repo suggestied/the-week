@@ -31,6 +31,7 @@ export function Card({
       borderWidth: 1,
       borderColor,
       padding: 16,
+      flexGrow: 1,
     },
     style
   );

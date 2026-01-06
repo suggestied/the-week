@@ -1,25 +1,22 @@
-import React, { useEffect } from 'react';
-import { ScrollView } from 'react-native';
-import { Container } from '../container';
-import { Stack } from '../stack';
-import { Button } from '../button';
-import { WeekHeader } from '../molecules/week-header';
-import { TimeCard } from '../molecules/time-card';
-import { SleepCard } from '../molecules/sleep-card';
-import { MoveCard } from '../molecules/move-card';
-import { HighlightCard } from '../molecules/highlight-card';
-import { useCalendarStore } from '@/store/calendarStore';
-import { useHealthStore } from '@/store/healthStore';
-import { useWeekStore, useCurrentWeekStart } from '@/store/weekStore';
+import { calculateWeeklyNonOverlappingScreenTime } from '@/lib/utils/time-overlap';
 import {
-  generateWeekTitle,
-  selectBestHighlight,
+  calculateScheduledHours,
   calculateSleepRegularity,
   countLateNights,
-  countActiveDays,
-  calculateScheduledHours,
+  generateWeekTitle,
+  selectBestHighlight
 } from '@/lib/utils/week';
-import { calculateWeeklyNonOverlappingScreenTime } from '@/lib/utils/time-overlap';
+import { useCalendarStore } from '@/store/calendarStore';
+import { useHealthStore } from '@/store/healthStore';
+import { useCurrentWeekStart, useWeekStore } from '@/store/weekStore';
+import React, { useEffect } from 'react';
+import { ScrollView, View } from 'react-native';
+import { Container } from '../container';
+import { MoveCard } from '../molecules/move-card';
+import { SleepCard } from '../molecules/sleep-card';
+import { TimeCard } from '../molecules/time-card';
+import { WeekHeader } from '../molecules/week-header';
+import { Stack } from '../stack';
 
 export function WeekOverview() {
   const weekStart = useCurrentWeekStart();
@@ -135,13 +132,14 @@ export function WeekOverview() {
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
       <Container>
-        <Stack gap={24}>
+        <Stack gap={20}>
           <WeekHeader
             title={weekTitle}
             weekStart={weekSummary.weekStart}
             weekEnd={weekSummary.weekEnd}
           />
 
+          {/* Time card - full width */}
           <TimeCard
             scheduledHours={weekSummary.scheduledHours}
             sleepHours={totalSleepHours}
@@ -152,29 +150,24 @@ export function WeekOverview() {
             hasData={weekSummary.scheduledHours > 0 || totalSleepHours > 0 || totalMoveHours > 0 || totalScreenTimeHours > 0 || totalCommuteHours > 0}
           />
 
-          <SleepCard
-            averageSleep={weekSummary.averageSleep}
-            regularity={regularity}
-            lateNights={lateNights}
-            hasData={weekSummary.averageSleep !== undefined}
-          />
-
-          <MoveCard
-            totalSteps={weekSummary.totalSteps}
-            activeDays={activeDaysCount}
-            hasData={weekSummary.totalSteps !== undefined && weekSummary.totalSteps > 0}
-          />
-
-          <HighlightCard highlight={highlight} />
-
-          <Stack gap={8}>
-            <Button variant="primary" onPress={handleReplay}>
-              Replay
-            </Button>
-            <Stack gap={4} style={{ alignItems: 'center' }}>
-              {/* Optional: Add subtext here if needed */}
-            </Stack>
-          </Stack>
+          {/* Sleep and Move cards in grid - same height using flexbox */}
+          <View style={{ flexDirection: 'row', gap: 12, alignItems: 'stretch' }}>
+            <View style={{ flex: 1 }}>
+              <SleepCard
+                averageSleep={weekSummary.averageSleep}
+                regularity={regularity}
+                lateNights={lateNights}
+                hasData={weekSummary.averageSleep !== undefined}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <MoveCard
+                totalSteps={weekSummary.totalSteps}
+                activeDays={activeDaysCount}
+                hasData={weekSummary.totalSteps !== undefined && weekSummary.totalSteps > 0}
+              />
+            </View>
+          </View>
         </Stack>
       </Container>
     </ScrollView>

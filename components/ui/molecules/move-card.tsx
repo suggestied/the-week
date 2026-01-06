@@ -1,7 +1,11 @@
 import React from 'react';
+import { View } from 'react-native';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Card } from '../card';
 import { Text } from '../text';
 import { Stack } from '../stack';
+import { Row } from '../row';
+import { Pill } from '../pill';
 import { useThemeColor } from '@/components/Themed';
 
 export interface MoveCardProps {
@@ -12,12 +16,16 @@ export interface MoveCardProps {
 
 export function MoveCard({ totalSteps, activeDays, hasData }: MoveCardProps) {
   const mutedForeground = useThemeColor({}, 'mutedForeground');
+  const deltaDown = useThemeColor({}, 'deltaDown');
 
   if (!hasData || totalSteps === undefined) {
     return (
       <Card>
-        <Stack gap={8}>
-          <Text variant="h2">Move</Text>
+        <Stack gap={12}>
+          <Row gap={8} align="center">
+            <FontAwesome name="heart" size={20} color={mutedForeground} />
+            <Text variant="h2">Move</Text>
+          </Row>
           <Text variant="body" style={{ color: mutedForeground }}>
             No movement data available
           </Text>
@@ -26,14 +34,23 @@ export function MoveCard({ totalSteps, activeDays, hasData }: MoveCardProps) {
     );
   }
 
+  const avgSteps = Math.round(totalSteps / 7);
+
   return (
-    <Card>
-      <Stack gap={12}>
-        <Text variant="h2">Move</Text>
+    <Card style={{ flex: 1 }}>
+      <Stack style={{ flex: 1, justifyContent: 'space-between' }}>
+        <Row gap={8} align="center">
+          <FontAwesome name="heart" size={20} color={deltaDown} />
+          <Text variant="h2">Move</Text>
+        </Row>
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <Text variant="h1">{totalSteps.toLocaleString()}</Text>
+        </View>
         <Stack gap={8}>
-          <Text variant="body">{totalSteps.toLocaleString()} steps</Text>
           {activeDays !== undefined && (
-            <Text variant="body">Active {activeDays} days</Text>
+            <Pill variant="neutral">
+              Active {activeDays} day{activeDays !== 1 ? 's' : ''}
+            </Pill>
           )}
         </Stack>
       </Stack>

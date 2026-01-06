@@ -62,7 +62,10 @@ export function TimeCard({ scheduledHours, sleepHours, moveHours, screenTimeHour
   return (
     <Card>
       <Stack gap={16}>
-        <Text variant="h2">Time</Text>
+        <Row gap={8} align="center">
+          <FontAwesome name="clock-o" size={20} color={accent} />
+          <Text variant="h2">Time</Text>
+        </Row>
         <Stack gap={12}>
           <Text variant="h1">{Math.round(freeHours)}h free</Text>
           <ProgressBar max={totalHours} segments={segments} />

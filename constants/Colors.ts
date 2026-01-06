@@ -27,8 +27,8 @@ export default {
     tabIconDefault: '#ccc',
     tabIconSelected: tintColorDark,
     // UI system colors
-    border: '#374151',
-    card: '#1f2937',
+    border: '#2c2c2e', // Neutral dark gray, no blue tint
+    card: '#1c1c1e', // Matches tab bar background in dark mode
     muted: '#9ca3af',
     mutedForeground: '#6b7280',
     accent: tintColorDark,

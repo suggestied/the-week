@@ -1,4 +1,6 @@
 import React from 'react';
+import { View } from 'react-native';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Card } from '../card';
 import { Text } from '../text';
 import { Stack } from '../stack';
@@ -21,12 +23,16 @@ export function SleepCard({
   hasData,
 }: SleepCardProps) {
   const mutedForeground = useThemeColor({}, 'mutedForeground');
+  const success = useThemeColor({}, 'success');
 
   if (!hasData || averageSleep === undefined) {
     return (
       <Card>
-        <Stack gap={8}>
-          <Text variant="h2">Sleep</Text>
+        <Stack gap={12}>
+          <Row gap={8} align="center">
+            <FontAwesome name="bed" size={20} color={mutedForeground} />
+            <Text variant="h2">Sleep</Text>
+          </Row>
           <Text variant="body" style={{ color: mutedForeground }}>
             No sleep data this week
           </Text>
@@ -36,21 +42,21 @@ export function SleepCard({
   }
 
   return (
-    <Card>
-      <Stack gap={12}>
-        <Text variant="h2">Sleep</Text>
+    <Card style={{ flex: 1 }}>
+      <Stack style={{ flex: 1, justifyContent: 'space-between' }}>
+        <Row gap={8} align="center">
+          <FontAwesome name="bed" size={20} color={success} />
+          <Text variant="h2">Sleep</Text>
+        </Row>
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <Text variant="h1">{formatSleepDuration(averageSleep)}</Text>
+        </View>
         <Stack gap={8}>
-          <Text variant="body">Avg {formatSleepDuration(averageSleep)}</Text>
-          <Row gap={8} align="center">
-            {regularity && (
-              <Pill variant={regularity === 'Stable' ? 'neutral' : 'deltaDown'}>
-                {regularity}
-              </Pill>
-            )}
-            {lateNights !== undefined && lateNights > 0 && (
-              <Text variant="muted">Late nights: {lateNights}</Text>
-            )}
-          </Row>
+          {regularity && (
+            <Pill variant={regularity === 'Stable' ? 'neutral' : 'deltaDown'}>
+              {regularity}
+            </Pill>
+          )}
         </Stack>
       </Stack>
     </Card>
