@@ -50,26 +50,58 @@ export function TimeCard({ scheduledHours, sleepHours, moveHours, freeHours, has
 
   return (
     <Card>
-      <Stack gap={12}>
+      <Stack gap={16}>
         <Text variant="h2">Time</Text>
-        <Stack gap={8}>
-          <Row justify="space-between" align="center" style={{ flexWrap: 'wrap' }}>
-            <Text variant="body">{Math.round(scheduledHours)}h scheduled</Text>
+        <Stack gap={12}>
+          <Text variant="h1">{Math.round(freeHours)}h free</Text>
+          <ProgressBar max={totalHours} segments={segments} />
+          <Row gap={16} align="center" style={{ flexWrap: 'wrap' }}>
+            {scheduledHours > 0 && (
+              <Row gap={8} align="center">
+                <View
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 3,
+                    backgroundColor: accent,
+                  }}
+                />
+                <Text variant="body" style={{ fontSize: 14 }}>
+                  {Math.round(scheduledHours)}h scheduled
+                </Text>
+              </Row>
+            )}
             {sleepHours !== undefined && sleepHours > 0 && (
-              <Text variant="body" style={{ color: mutedForeground }}>
-                {Math.round(sleepHours)}h sleep
-              </Text>
+              <Row gap={8} align="center">
+                <View
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 3,
+                    backgroundColor: success,
+                  }}
+                />
+                <Text variant="body" style={{ fontSize: 14 }}>
+                  {Math.round(sleepHours)}h sleep
+                </Text>
+              </Row>
             )}
             {moveHours !== undefined && moveHours > 0 && (
-              <Text variant="body" style={{ color: mutedForeground }}>
-                {Math.round(moveHours)}h move
-              </Text>
+              <Row gap={8} align="center">
+                <View
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 3,
+                    backgroundColor: deltaDown,
+                  }}
+                />
+                <Text variant="body" style={{ fontSize: 14 }}>
+                  {Math.round(moveHours)}h move
+                </Text>
+              </Row>
             )}
-            <Text variant="body" style={{ color: mutedForeground }}>
-              {Math.round(freeHours)}h free
-            </Text>
           </Row>
-          <ProgressBar max={totalHours} segments={segments} />
         </Stack>
       </Stack>
     </Card>
