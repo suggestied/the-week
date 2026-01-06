@@ -16,20 +16,36 @@ interface HealthStoreActions {
 type HealthStore = HealthStoreState & HealthStoreActions;
 
 // Mock data generator - separated from store logic
+// Enhanced with more realistic patterns
 const generateMockData = (): HealthData[] => {
   const data: HealthData[] = [];
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
+  // Base sleep pattern (varies but realistic)
+  const baseSleep = 7.0;
+  const sleepVariation = 1.5;
 
   for (let i = 0; i < 7; i++) {
     const date = new Date(today);
     date.setDate(today.getDate() - i);
     const dateStr = date.toISOString().split('T')[0];
 
+    // More realistic sleep: 6-8.5 hours, with some variation
+    const sleepDuration = Number(
+      (baseSleep + (Math.random() - 0.5) * sleepVariation * 2).toFixed(1)
+    );
+
+    // Steps: some days more active (weekend effect)
+    const dayOfWeek = date.getDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+    const baseSteps = isWeekend ? 8000 : 6000;
+    const steps = Math.floor(Math.random() * 4000) + baseSteps;
+
     const mockItem: HealthData = {
       id: `mock-${dateStr}`,
       date: dateStr,
-      steps: Math.floor(Math.random() * 5000) + 5000,
+      steps,
       activeMinutes: Math.floor(Math.random() * 60) + 20,
       caloriesBurned: Math.floor(Math.random() * 500) + 1500,
       heartRate: {
@@ -37,7 +53,7 @@ const generateMockData = (): HealthData[] => {
         average: Math.floor(Math.random() * 30) + 70,
       },
       sleep: {
-        duration: Number((Math.random() * 3 + 6).toFixed(1)),
+        duration: sleepDuration,
         quality: (['poor', 'fair', 'good', 'excellent'] as const)[
           Math.floor(Math.random() * 4)
         ],
@@ -119,4 +135,44 @@ export const useHealthDataByWeek = (startDate: string) => {
 
 export const useAllHealthData = () => {
   return useHealthStore((state) => state.healthData);
+};
+
+// Weekly helper functions
+export const useWeeklyAverageSleep = (startDate: string) => {
+  return useHealthStore((state) => {
+    const start = new Date(startDate);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 7);
+
+    const weekData = state.healthData.filter((item) => {
+      const itemDate = new Date(item.date);
+      return itemDate >= start && itemDate < end;
+    });
+
+    const sleepData = weekData
+      .map((d) => d.sleep?.duration)
+      .filter((d): d is number => d !== undefined);
+
+    if (sleepData.length === 0) return undefined;
+    return sleepData.reduce((sum, d) => sum + d, 0) / sleepData.length;
+  });
+};
+
+export const useTotalStepsByWeek = (startDate: string) => {
+  return useHealthStore((state) => {
+    const start = new Date(startDate);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 7);
+
+    const weekData = state.healthData.filter((item) => {
+      const itemDate = new Date(item.date);
+      return itemDate >= start && itemDate < end;
+    });
+
+    const steps = weekData
+      .map((d) => d.steps)
+      .filter((s): s is number => s !== undefined);
+
+    return steps.reduce((sum, s) => sum + s, 0);
+  });
 };

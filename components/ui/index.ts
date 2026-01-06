@@ -28,3 +28,6 @@ export type { IconName, IconProps } from './icon';
 export { Skeleton } from './skeleton';
 export type { SkeletonProps } from './skeleton';
 
+export { ProgressBar } from './progress-bar';
+export type { ProgressBarProps } from './progress-bar';
+

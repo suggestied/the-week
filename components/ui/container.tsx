@@ -14,14 +14,11 @@ export function Container({
   children,
   ...props
 }: ContainerProps) {
-  const backgroundColor = useThemeColor({}, 'background');
-
   return (
     <View
       style={cn(
         {
           flex: 1,
-          backgroundColor,
           paddingHorizontal: SCREEN_PADDING,
           paddingVertical: SCREEN_PADDING,
         },
