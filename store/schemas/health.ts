@@ -18,6 +18,8 @@ export const healthDataSchema = z.object({
   steps: z.number().int().min(0).optional(),
   activeMinutes: z.number().int().min(0).optional(),
   caloriesBurned: z.number().min(0).optional(),
+  screenTimeMinutes: z.number().int().min(0).optional(), // Daily screen time in minutes
+  commuteMinutes: z.number().int().min(0).optional(), // Daily commute/travel time in minutes
   heartRate: heartRateSchema,
   sleep: sleepSchema,
 });

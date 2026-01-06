@@ -19,6 +19,7 @@ import {
   countActiveDays,
   calculateScheduledHours,
 } from '@/lib/utils/week';
+import { calculateWeeklyNonOverlappingScreenTime } from '@/lib/utils/time-overlap';
 
 export function WeekOverview() {
   const weekStart = useCurrentWeekStart();
@@ -82,9 +83,23 @@ export function WeekOverview() {
     .filter((m): m is number => m !== undefined);
   const totalActiveMinutes = activeMinutesData.reduce((sum, m) => sum + m, 0);
   const totalMoveHours = totalActiveMinutes / 60; // Convert minutes to hours
+
+  // Calculate non-overlapping screen time (screen time that doesn't overlap with scheduled)
+  const totalScreenTimeMinutes = calculateWeeklyNonOverlappingScreenTime(
+    healthData,
+    weekBlocks
+  );
+  const totalScreenTimeHours = totalScreenTimeMinutes / 60; // Convert minutes to hours
+
+  // Calculate commute time for the week
+  const commuteMinutesData = healthData
+    .map((d) => d.commuteMinutes)
+    .filter((c): c is number => c !== undefined);
+  const totalCommuteMinutes = commuteMinutesData.reduce((sum, c) => sum + c, 0);
+  const totalCommuteHours = totalCommuteMinutes / 60; // Convert minutes to hours
   
-  // Free hours = 168 - scheduled - sleep - move
-  const freeHours = Math.max(0, 168 - scheduledHours - totalSleepHours - totalMoveHours);
+  // Free hours = 168 - scheduled - sleep - move - screen time - commute
+  const freeHours = Math.max(0, 168 - scheduledHours - totalSleepHours - totalMoveHours - totalScreenTimeHours - totalCommuteHours);
 
   const stepsData = healthData
     .map((d) => d.steps)
@@ -131,8 +146,10 @@ export function WeekOverview() {
             scheduledHours={weekSummary.scheduledHours}
             sleepHours={totalSleepHours}
             moveHours={totalMoveHours}
+            screenTimeHours={totalScreenTimeHours}
+            commuteHours={totalCommuteHours}
             freeHours={freeHours}
-            hasData={weekSummary.scheduledHours > 0 || totalSleepHours > 0 || totalMoveHours > 0}
+            hasData={weekSummary.scheduledHours > 0 || totalSleepHours > 0 || totalMoveHours > 0 || totalScreenTimeHours > 0 || totalCommuteHours > 0}
           />
 
           <SleepCard

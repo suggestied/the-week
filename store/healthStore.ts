@@ -42,11 +42,28 @@ const generateMockData = (): HealthData[] => {
     const baseSteps = isWeekend ? 8000 : 6000;
     const steps = Math.floor(Math.random() * 4000) + baseSteps;
 
+    // Active minutes: realistic 30-90 minutes per day
+    // This gives ~3.5-10.5 hours per week (much more realistic)
+    const baseActiveMinutes = isWeekend ? 60 : 45; // More active on weekends
+    const activeMinutes = Math.floor(Math.random() * 30) + baseActiveMinutes; // 45-90 on weekdays, 60-90 on weekends
+
+    // Screen time: realistic 4-8 hours per day (240-480 minutes)
+    // Slightly less on weekends
+    const baseScreenTime = isWeekend ? 300 : 360; // 5-6 hours weekdays, 4-5 hours weekends
+    const screenTimeMinutes = Math.floor(Math.random() * 120) + baseScreenTime; // 300-420 on weekdays, 240-360 on weekends
+
+    // Commute time: realistic 30-60 minutes on weekdays, less on weekends
+    const commuteMinutes = isWeekend 
+      ? Math.floor(Math.random() * 20) + 10 // 10-30 min on weekends (occasional trips)
+      : Math.floor(Math.random() * 30) + 30; // 30-60 min on weekdays (to/from work)
+
     const mockItem: HealthData = {
       id: `mock-${dateStr}`,
       date: dateStr,
       steps,
-      activeMinutes: Math.floor(Math.random() * 60) + 20,
+      activeMinutes,
+      screenTimeMinutes,
+      commuteMinutes,
       caloriesBurned: Math.floor(Math.random() * 500) + 1500,
       heartRate: {
         resting: Math.floor(Math.random() * 10) + 60,
