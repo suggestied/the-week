@@ -8,8 +8,8 @@ import {
 } from '@/lib/utils/week';
 import { useCalendarStore } from '@/store/calendarStore';
 import { useHealthStore } from '@/store/healthStore';
-import { useCurrentWeekStart, useWeekStore } from '@/store/weekStore';
-import React, { useEffect } from 'react';
+import { useCurrentWeekStart } from '@/store/weekStore';
+import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { Container } from '../container';
 import { MoveCard } from '../molecules/move-card';
@@ -18,23 +18,17 @@ import { TimeCard } from '../molecules/time-card';
 import { WeekHeader } from '../molecules/week-header';
 import { Stack } from '../stack';
 
-export function WeekOverview() {
-  const weekStart = useCurrentWeekStart();
-  const initializeCalendar = useCalendarStore((state) => state.initializeMockData);
-  const initializeHealth = useHealthStore((state) => state.initializeMockData);
-  const initializeWeek = useWeekStore((state) => state.initializeCurrentWeek);
+export interface WeekOverviewProps {
+  weekStart?: string;
+}
+
+export function WeekOverview({ weekStart: propWeekStart }: WeekOverviewProps = {}) {
+  const currentWeekStart = useCurrentWeekStart();
+  const weekStart = propWeekStart ?? currentWeekStart;
 
   // Simple Zustand selectors - automatically optimized
   const allScheduledBlocks = useCalendarStore((state) => state.scheduledBlocks);
   const allHealthData = useHealthStore((state) => state.healthData);
-
-  // Initialize data once
-  useEffect(() => {
-    initializeCalendar();
-    initializeHealth();
-    initializeWeek();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   if (!weekStart) {
     return (

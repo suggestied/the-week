@@ -212,3 +212,36 @@ export function selectBestHighlight(
   };
 }
 
+// Format date as YYYY-MM-DD
+function formatDate(date: Date): string {
+  return date.toISOString().split('T')[0];
+}
+
+// Get all unique week starts from calendar and health data
+// This function should be called with store data passed in
+export function getAllAvailableWeekStarts(
+  scheduledBlocks: ScheduledBlock[],
+  healthData: HealthData[]
+): string[] {
+  const weekStarts = new Set<string>();
+
+  // Extract dates from scheduled blocks
+  scheduledBlocks.forEach((block) => {
+    const date = new Date(block.date);
+    const { start } = getWeekRange(date);
+    weekStarts.add(formatDate(start));
+  });
+
+  // Extract dates from health data
+  healthData.forEach((item) => {
+    const date = new Date(item.date);
+    const { start } = getWeekRange(date);
+    weekStarts.add(formatDate(start));
+  });
+
+  // Convert to array and sort newest first
+  return Array.from(weekStarts).sort((a, b) => {
+    return new Date(b).getTime() - new Date(a).getTime();
+  });
+}
+

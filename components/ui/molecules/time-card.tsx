@@ -16,9 +16,10 @@ export interface TimeCardProps {
   commuteHours?: number;
   freeHours: number;
   hasData: boolean;
+  compact?: boolean;
 }
 
-export function TimeCard({ scheduledHours, sleepHours, moveHours, screenTimeHours, commuteHours, freeHours, hasData }: TimeCardProps) {
+export function TimeCard({ scheduledHours, sleepHours, moveHours, screenTimeHours, commuteHours, freeHours, hasData, compact = false }: TimeCardProps) {
   const mutedForeground = useThemeColor({}, 'mutedForeground');
   const accent = useThemeColor({}, 'accent');
   const success = useThemeColor({}, 'success');
@@ -27,6 +28,9 @@ export function TimeCard({ scheduledHours, sleepHours, moveHours, screenTimeHour
   const muted = useThemeColor({}, 'muted'); // Gray for commute
 
   if (!hasData) {
+    if (compact) {
+      return null;
+    }
     return (
       <Card>
         <Stack gap={8}>
@@ -57,6 +61,57 @@ export function TimeCard({ scheduledHours, sleepHours, moveHours, screenTimeHour
   }
   if (screenTimeHours && screenTimeHours > 0) {
     segments.push({ value: screenTimeHours, color: warning });
+  }
+
+  if (compact) {
+    // Compact version: just progress bar and hour indicators, no header or card wrapper
+    return (
+      <Stack gap={12}>
+        <ProgressBar max={totalHours} segments={segments} />
+        <Row gap={16} align="center" style={{ flexWrap: 'wrap' }}>
+          {sleepHours !== undefined && sleepHours > 0 && (
+            <Row gap={6} align="center">
+              <FontAwesome name="bed" size={16} color={success} />
+              <Text variant="body" style={{ fontSize: 14 }}>
+                {Math.round(sleepHours)}h
+              </Text>
+            </Row>
+          )}
+          {commuteHours !== undefined && commuteHours > 0 && (
+            <Row gap={6} align="center">
+              <FontAwesome name="car" size={16} color={muted} />
+              <Text variant="body" style={{ fontSize: 14 }}>
+                {Math.round(commuteHours)}h
+              </Text>
+            </Row>
+          )}
+          {scheduledHours > 0 && (
+            <Row gap={6} align="center">
+              <FontAwesome name="briefcase" size={16} color={accent} />
+              <Text variant="body" style={{ fontSize: 14 }}>
+                {Math.round(scheduledHours)}h
+              </Text>
+            </Row>
+          )}
+          {moveHours !== undefined && moveHours > 0 && (
+            <Row gap={6} align="center">
+              <FontAwesome name="heart" size={16} color={deltaDown} />
+              <Text variant="body" style={{ fontSize: 14 }}>
+                {Math.round(moveHours)}h
+              </Text>
+            </Row>
+          )}
+          {screenTimeHours !== undefined && screenTimeHours > 0 && (
+            <Row gap={6} align="center">
+              <FontAwesome name="mobile-phone" size={18} color={warning} />
+              <Text variant="body" style={{ fontSize: 14 }}>
+                {Math.round(screenTimeHours)}h
+              </Text>
+            </Row>
+          )}
+        </Row>
+      </Stack>
+    );
   }
 
   return (

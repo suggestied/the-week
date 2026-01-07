@@ -13,3 +13,6 @@ export type { HighlightCardProps } from './highlight-card';
 export { WeekHeader } from './week-header';
 export type { WeekHeaderProps } from './week-header';
 
+export { WeekHistoryCard } from './week-history-card';
+export type { WeekHistoryCardProps } from './week-history-card';
+
