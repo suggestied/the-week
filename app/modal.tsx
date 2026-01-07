@@ -90,14 +90,17 @@ export default function ModalScreen() {
               </UIStack>
             </UIStack>
 
-            <UIStack gap={8} style={{ marginTop: 8, paddingTop: 16, borderTopWidth: 1, borderTopColor: mutedForeground + '33' }}>
-              <Row gap={8} align="center">
-                <FontAwesome name="lock" size={20} color={accent} />
-                <Text variant="h2">Privacy & Storage</Text>
-              </Row>
-              <Text variant="body" style={{ paddingLeft: 28 }}>
-                This app is fully offline. All data processing happens on your device, and nothing is ever stored permanently or transmitted over the internet. Your data stays with you.
-              </Text>
+            <UIStack gap={8} style={{ marginTop: 8 }}>
+              <Divider />
+              <UIStack gap={8} style={{ paddingTop: 16 }}>
+                <Row gap={8} align="center">
+                  <FontAwesome name="lock" size={20} color={accent} />
+                  <Text variant="h2">Privacy & Storage</Text>
+                </Row>
+                <Text variant="body" style={{ paddingLeft: 28 }}>
+                  This app is fully offline. All data processing happens on your device, and nothing is ever stored permanently or transmitted over the internet. Your data stays with you.
+                </Text>
+              </UIStack>
             </UIStack>
           </UIStack>
         </Container>
