@@ -24,10 +24,10 @@ export function MoveCard({ totalSteps, activeDays, hasData }: MoveCardProps) {
         <Stack gap={12}>
           <Row gap={8} align="center">
             <FontAwesome name="heart" size={20} color={mutedForeground} />
-            <Text variant="h2">Move</Text>
+            <Text variant="h2">Steps</Text>
           </Row>
           <Text variant="body" style={{ color: mutedForeground }}>
-            No movement data available
+            No steps data available
           </Text>
         </Stack>
       </Card>
@@ -41,7 +41,7 @@ export function MoveCard({ totalSteps, activeDays, hasData }: MoveCardProps) {
       <Stack style={{ flex: 1, justifyContent: 'space-between' }}>
         <Row gap={8} align="center">
           <FontAwesome name="heart" size={20} color={deltaDown} />
-          <Text variant="h2">Move</Text>
+          <Text variant="h2">Steps</Text>
         </Row>
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <Text variant="h1">{totalSteps.toLocaleString()}</Text>
